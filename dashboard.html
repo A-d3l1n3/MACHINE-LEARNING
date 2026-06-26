@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Model Performance Dashboard</title>
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+    overflow:hidden;
+    position:relative;
+
+    background:linear-gradient(-45deg,#0f172a,#1e293b,#312e81,#0f766e,#111827);
+    background-size:400% 400%;
+    animation:gradientBG 15s ease infinite;
+}
+
+/* Animated Background */
+
+@keyframes gradientBG{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+/* Purple Blob */
+
+body::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#8b5cf6;
+    border-radius:50%;
+    filter:blur(170px);
+    opacity:.35;
+    top:-120px;
+    left:-120px;
+    animation:blob1 12s ease-in-out infinite alternate;
+}
+
+/* Cyan Blob */
+
+body::after{
+    content:"";
+    position:absolute;
+    width:450px;
+    height:450px;
+    background:#06b6d4;
+    border-radius:50%;
+    filter:blur(170px);
+    opacity:.30;
+    bottom:-120px;
+    right:-120px;
+    animation:blob2 10s ease-in-out infinite alternate;
+}
+
+@keyframes blob1{
+
+    from{
+        transform:translate(0,0) scale(1);
+    }
+
+    to{
+        transform:translate(120px,70px) scale(1.2);
+    }
+
+}
+
+@keyframes blob2{
+
+    from{
+        transform:translate(0,0) scale(1);
+    }
+
+    to{
+        transform:translate(-120px,-90px) scale(1.2);
+    }
+
+}
+
+/* Floating Glass Circles */
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.18);
+    animation:float 10s ease-in-out infinite alternate;
+}
+
+.c1{
+    width:90px;
+    height:90px;
+    left:8%;
+    top:12%;
+    animation-duration:10s;
+}
+
+.c2{
+    width:65px;
+    height:65px;
+    left:18%;
+    bottom:15%;
+    animation-duration:8s;
+}
+
+.c3{
+    width:110px;
+    height:110px;
+    right:10%;
+    top:18%;
+    animation-duration:12s;
+}
+
+.c4{
+    width:70px;
+    height:70px;
+    right:20%;
+    bottom:18%;
+    animation-duration:9s;
+}
+
+@keyframes float{
+
+    from{
+        transform:translateY(0) translateX(0);
+    }
+
+    to{
+        transform:translateY(-40px) translateX(30px);
+    }
+
+}
+
+/* Dashboard */
+
+.dashboard-container{
+
+    position:relative;
+    z-index:10;
+
+    width:100%;
+    max-width:900px;
+
+    padding:40px;
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    border-radius:25px;
+
+    box-shadow:
+    0 25px 60px rgba(0,0,0,.35),
+    inset 0 1px rgba(255,255,255,.25);
+
+    overflow:hidden;
+
+}
+
+/* Shine */
+
+.dashboard-container::before{
+
+    content:"";
+    position:absolute;
+
+    width:220px;
+    height:550px;
+
+    background:linear-gradient(
+        transparent,
+        rgba(255,255,255,.35),
+        transparent
+    );
+
+    transform:rotate(30deg);
+
+    left:-250px;
+    top:-100px;
+
+    animation:shine 6s linear infinite;
+
+}
+
+@keyframes shine{
+
+    to{
+
+        left:130%;
+
+    }
+
+}
+
+/* Heading */
+
+h2{
+
+    color:white;
+
+    text-align:center;
+
+    font-size:30px;
+
+    margin-bottom:30px;
+
+    letter-spacing:1px;
+
+    text-shadow:0 2px 10px rgba(0,0,0,.3);
+
+}
+
+/* Table */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    overflow:hidden;
+
+    border-radius:15px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+}
+
+thead{
+
+    background:rgba(255,255,255,.18);
+
+}
+
+th{
+
+    color:white;
+
+    padding:18px;
+
+    text-transform:uppercase;
+
+    font-size:14px;
+
+    letter-spacing:1px;
+
+}
+
+td{
+
+    color:#f8fafc;
+
+    padding:16px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+tbody tr{
+
+    transition:.35s;
+
+}
+
+tbody tr:nth-child(even){
+
+    background:rgba(255,255,255,.05);
+
+}
+
+tbody tr:hover{
+
+    background:rgba(255,255,255,.18);
+
+    transform:scale(1.01);
+
+}
+
+/* Highlight */
+
+.highlight{
+
+    background:rgba(34,197,94,.18)!important;
+
+    color:#4ade80!important;
+
+    font-weight:bold;
+
+}
+
+/* Button */
+
+.back-btn{
+
+    display:inline-block;
+
+    margin-top:30px;
+
+    padding:14px 35px;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-weight:600;
+
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+
+    box-shadow:0 10px 25px rgba(124,58,237,.45);
+
+    transition:.35s;
+
+}
+
+.back-btn:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 18px 35px rgba(124,58,237,.65);
+
+}
+
+.back-btn:active{
+
+    transform:scale(.97);
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+body{
+
+padding:20px;
+
+}
+
+.dashboard-container{
+
+padding:25px;
+
+}
+
+h2{
+
+font-size:24px;
+
+}
+
+table{
+
+font-size:13px;
+
+}
+
+th,
+td{
+
+padding:12px;
+
+}
+
+}
+
+</style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h2>Model Evaluation & Comparison Dashboard</h2>
+        <p>A statistical summary comparing accuracy metrics across the three evaluated algorithm variants:</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Model Architecture</th>
+                    <th>Accuracy Baseline</th>
+                    <th>Precision Score</th>
+                    <th>Recall Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in range(metrics['models']|length) %}
+                <tr class="{{ 'highlight' if 'Best' in metrics['models'][i] else '' }}">
+                    <td>{{ metrics['models'][i] }}</td>
+                    <td>{{ (metrics['accuracies'][i] * 100)|round(1) }}%</td>
+                    <td>{{ (metrics['precision'][i] * 100)|round(1) }}%</td>
+                    <td>{{ (metrics['recall'][i] * 100)|round(1) }}%</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <a href="/" class="back-btn">← Back to Predictor</a>
+    </div>
+</body>
+</html>

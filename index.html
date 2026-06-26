@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Accident Severity Predictor</title>
+<style>
+
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    overflow:auto;
+
+    background:linear-gradient(-45deg,#0f172a,#1e293b,#0f766e,#312e81);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* FLOATING BLOBS (balanced size) */
+body::before,
+body::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    filter:blur(150px);
+    opacity:.32;
+    z-index:0;
+}
+
+body::before{
+    width:380px;
+    height:380px;
+    background:#8b5cf6;
+    top:-100px;
+    left:-100px;
+}
+
+body::after{
+    width:340px;
+    height:340px;
+    background:#06b6d4;
+    bottom:-100px;
+    right:-100px;
+}
+
+/* GLASS CARD (BALANCED SIZE) */
+.container{
+    position:relative;
+    z-index:2;
+
+    width:100%;
+    max-width:420px;   /* GOOD BALANCE */
+
+    padding:30px;      /* balanced padding */
+
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    border-radius:16px;
+
+    box-shadow:0 20px 55px rgba(0,0,0,.35);
+}
+
+/* HEADER */
+.header-section{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+h2{
+    color:white;
+    font-size:22px;
+    margin-bottom:5px;
+}
+
+.subtitle{
+    color:rgba(255,255,255,.7);
+    font-size:12px;
+}
+
+/* FORM */
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+label{
+    color:rgba(255,255,255,.75);
+    font-size:13px;
+    margin-bottom:5px;
+}
+
+/* INPUTS */
+input, select{
+    padding:11px 13px;
+
+    border-radius:8px;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+
+    outline:none;
+
+    font-size:14px;
+}
+
+input:focus, select:focus{
+    border-color:#38bdf8;
+    box-shadow:0 0 0 3px rgba(56,189,248,.2);
+}
+
+/* BUTTON (VISIBLE + GOOD SIZE) */
+button{
+    padding:12px;
+
+    border:none;
+    border-radius:8px;
+
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+
+    color:white;
+    font-weight:600;
+
+    font-size:14px;
+
+    cursor:pointer;
+
+    box-shadow:0 12px 25px rgba(124,58,237,.35);
+
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+/* RESULT */
+.result{
+    margin-top:18px;
+    padding:12px;
+
+    border-radius:8px;
+
+    background:rgba(34,197,94,.15);
+    border:1px solid rgba(34,197,94,.3);
+
+    color:#4ade80;
+    font-size:14px;
+    text-align:center;
+}
+
+/* LINK */
+.nav-link{
+    display:block;
+    text-align:center;
+    margin-top:18px;
+
+    font-size:13px;
+
+    color:#93c5fd;
+    text-decoration:none;
+}
+
+.nav-link:hover{
+    text-decoration:underline;
+}
+
+/* RESPONSIVE */
+@media(max-width:500px){
+    .container{
+        padding:22px;
+    }
+
+    h2{
+        font-size:20px;
+    }
+}
+
+
+
+/* FIX INPUT HEIGHT + LENGTH PROPERLY */
+input, select{
+    height:48px;
+    width:100%;
+    box-sizing:border-box;
+}
+select{
+    background:rgba(255,255,255,.08);
+    color:white;
+}
+
+/* IMPORTANT: dropdown options */
+option{
+    background:#1e293b;   /* dark background */
+    color:white;          /* readable text */
+}
+
+
+</style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-section">
+            <h2>Severity Level Predictor</h2>
+            <p class="subtitle">Accident Feature Analysis</p>
+        </div>
+        
+        <form action="/predict" method="post">
+            
+            <div class="form-group">
+                <label for="weather">☀️ Weather Condition</label>
+                <select name="weather" id="weather" required>
+                    <option value="Clear">Clear</option>
+                    <option value="Rainy">Rainy</option>
+                    <option value="Foggy">Foggy</option>
+                    <option value="Snowy">Snowy</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="road_type">局️ Road Classification</label>
+                <select name="road_type" id="road_type" required>
+                    <option value="Highway">Highway</option>
+                    <option value="Urban">Urban</option>
+                    <option value="Rural">Rural</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="vehicle_type">🚗 Mode of Transport</label>
+                <select name="vehicle_type" id="vehicle_type" required>
+                    <option value="Sedan">Sedan</option>
+                    <option value="SUV">SUV</option>
+                    <option value="Truck">Truck</option>
+                    <option value="Motorcycle">Motorcycle</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="vehicle_speed">⚡ Velocity (km/h)</label>
+                <input type="number" name="vehicle_speed" id="vehicle_speed" min="10" max="200" placeholder="e.g. 80" required>
+            </div>
+
+            <div class="form-group">
+                <label for="driver_age">👤 Operator Age</label>
+                <input type="number" name="driver_age" id="driver_age" min="16" max="90" placeholder="e.g. 34" required>
+            </div>
+
+            <button type="submit">Run Prediction Pipeline</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="result">{{ prediction_text }}</div>
+        {% endif %}
+        
+        <a class="nav-link" href="/dashboard">View Evaluation Dashboard →</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1 @@
+// Simple validation example document.addEventListener("DOMContentLoaded", function () { console.log("Traffic Accident Prediction App Loaded"); });// Simple validation example document.addEventListener("DOMContentLoaded", function () { console.log("Traffic Accident Prediction App Loaded"); });
